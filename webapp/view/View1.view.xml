@@ -1,0 +1,69 @@
+<mvc:View
+    controllerName="project2.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+
+    <Page title="Employee Form">
+
+        <content>
+
+            <!-- FORM -->
+            <f:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+                title="Employee Details">
+
+                <Label text="Employee ID"/>
+                <Input id="idEmpId" placeholder="Enter ID"/>
+
+                <Label text="Name"/>
+                <Input id="idName" placeholder="Enter Name"/>
+
+                <Label text="Role"/>
+                <Input id="idRole" placeholder="Enter Role"/>
+
+                <Label text="Phone"/>
+                <Input id="idPhone" type="Number" placeholder="Enter Phone"/>
+
+                <Label text="Salary"/>
+                <Input id="idSalary" type="Number" placeholder="Enter Salary"/>
+
+                <!-- Submit Button under Salary -->
+                <HBox justifyContent="Center" width="100%">
+                    <Button 
+                        text="Submit" 
+                        type="Emphasized"
+                        press="onSubmit"/>
+                </HBox>
+
+            </f:SimpleForm>
+
+            <!-- TABLE -->
+            <Table items="{/employees}" class="sapUiSmallMarginTop">
+
+                <columns>
+                    <Column><Text text="Emp ID"/></Column>
+                    <Column><Text text="Name"/></Column>
+                    <Column><Text text="Role"/></Column>
+                    <Column><Text text="Phone"/></Column>
+                    <Column><Text text="Salary"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{empId}"/>
+                            <Text text="{name}"/>
+                            <Text text="{role}"/>
+                            <Text text="{phone}"/>
+                            <Text text="{salary}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+        </content>
+    </Page>
+</mvc:View>
